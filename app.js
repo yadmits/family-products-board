@@ -1,13 +1,14 @@
 // Конфиг Firebase — ЗАМЕНИТЕ значениями из своей консоли Firebase
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
-};
+    apiKey: "AIzaSyBCBoSBfICXw39voIILy9xHnsq6El0PVac",
+    authDomain: "wasted-88.firebaseapp.com",
+    databaseURL: "https://wasted-88-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "wasted-88",
+    storageBucket: "wasted-88.firebasestorage.app",
+    messagingSenderId: "297310849040",
+    appId: "1:297310849040:web:e811d743018083400d2295",
+    measurementId: "G-26RCNYKJZS"
+  };
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
