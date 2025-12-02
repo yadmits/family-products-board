@@ -50,9 +50,14 @@ function renderItems(snapshot) {
 
   let lastTs = 0;
 
-  for (const [id, item] of entries) {
+  for (const [id, rawItem] of entries) {
+    const item = {
+      present: rawItem.present !== false,
+      ...rawItem,
+    };
+
     const li = document.createElement("li");
-    li.className = "item" + (item.present === false ? " item--missing" : "");
+    li.className = "item" + (item.present ? "" : " item--missing");
 
     const textSpan = document.createElement("span");
     textSpan.className = "item-text";
@@ -60,7 +65,7 @@ function renderItems(snapshot) {
     textSpan.addEventListener("click", () => startEditText(id, item, textSpan));
 
     const toggleBtn = document.createElement("button");
-    toggleBtn.className = "toggle" + (item.present === false ? " toggle--on" : "");
+    toggleBtn.className = "toggle" + (item.present ? " toggle--on" : "");
     toggleBtn.setAttribute("aria-label", "Переключить статус");
     toggleBtn.addEventListener("click", () => toggleItem(id, item));
 
@@ -70,7 +75,6 @@ function renderItems(snapshot) {
 
     li.appendChild(textSpan);
     li.appendChild(toggleBtn);
-
     listEl.appendChild(li);
 
     if (item.updatedAt && item.updatedAt > lastTs) {
@@ -134,7 +138,8 @@ function startEditText(id, item, el) {
 }
 
 function toggleItem(id, item) {
-  const newPresent = !(item.present === false);
+  const currentPresent = item.present !== false;
+  const newPresent = !currentPresent;
   update(ref(db, `items/${id}`), {
     present: newPresent,
     updatedAt: Date.now(),
