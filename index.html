@@ -12,8 +12,14 @@
   </head>
   <body>
     <div class="app">
-      <header class="app-header">
-        <h1>Продукты</h1>
+      <header class="app-header" id="app-header">
+        <div class="app-header-blur"></div>
+        <h1>Список</h1>
+        <div class="categories-scroll">
+          <div class="categories-list" id="categories-list">
+            <!-- Категории будут добавлены через JS -->
+          </div>
+        </div>
       </header>
 
       <main>
@@ -24,7 +30,8 @@
 
       <footer class="app-footer">
         <span id="last-updated" class="last-updated">Обновлено —</span>
-        <button id="clear-all-btn" class="clear-all-btn">Удалить все</button>
+        <button id="clear-items-btn" class="clear-items-btn">Удалить товары</button>
+        <button id="delete-category-btn" class="delete-category-btn">Удалить список</button>
       </footer>
     </div>
 
